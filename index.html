@@ -1,454 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark-theme">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Kiran Popat Thakare | Full Stack Java Developer</title>
+    <meta name="title" content="Kiran Popat Thakare | Full Stack Java Developer" />
+    <meta
+      name="description"
+      content="Portfolio of Kiran Popat Thakare, Full Stack Java Developer at NJ Group (Finlogic Technology Pvt Ltd). Specializing in Core Java, Spring Boot, Spring MVC, REST APIs, React, and MySQL."
+    />
+    <meta name="author" content="Kiran Popat Thakare" />
+    <meta name="keywords" content="Kiran Thakare, Kiran Popat Thakare, Full Stack Java Developer, Java Developer, Spring Boot, React Developer, NJ Group, Finlogic Technology, Software Engineer, Portfolio" />
+
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kiran Popat Thakare | Full Stack Java Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Kiran Popat Thakare, Full Stack Java Developer at NJ Group. Building robust Java backends & dynamic React interfaces."
+    />
+    <meta property="og:image" content="/assets/kiran_Profile.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kiran Popat Thakare | Full Stack Java Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Kiran Popat Thakare, Full Stack Java Developer at NJ Group (Finlogic Technology Pvt Ltd)."
+    />
+    <meta name="twitter:image" content="/assets/kiran_Profile.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/kiran_Profile.png" />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Outfit, and Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Kiran Thakare</div>
-      <div>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Kiran Thakare</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/kiran_Profile.png" alt="kiran_Profile profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Kiran Popat Thakare</h1>
-        <p class="section__text__p2">Java Backend Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/Kiran Thakare Java Developer.pdf')"
-          >
-            Download CV
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-       <div id="socials-container">
-  <img
-    src="./assets/linkedin.png"
-    alt="My LinkedIn profile"
-    class="icon"
-    onclick="location.href='https://www.linkedin.com/in/kiran-thakare-963677270/'"
-  />
-  <img
-    src="./assets/github.png"
-    alt="My Github profile"
-    class="icon"
-    onclick="location.href='https://github.com/Kiran-thakare'"
-  />
-  <img
-    src="./assets/twitter.png"
-    alt="My Twitter profile"
-    class="icon"
-    onclick="location.href='https://twitter.com/k_thakare1727'"
-  />
-  <img
-    src="./assets/instagram.png"
-    alt="My Instagram profile"
-    class="icon"
-    onclick="location.href='https://www.instagram.com/kiran_07__/'"
-  />
-</div>
-
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/kiranAbout.jpg"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Fresher <br />Java Backend Development</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>M.Sc. Information Technology<br /> B.Sc. Information Technology</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-           I'm Kiran Thakare, a dedicated Java Backend Developer with strong expertise in Core Java, Spring Framework, Spring Boot, Spring MVC, Hibernate, JSP/Servlets, and MySQL. I specialize in building secure, scalable, and maintainable backend systems and RESTful APIs.
-
-I also work with tools and technologies like Spring Security, JDBC, Git, and Maven. My strengths include clean code practices, solid understanding of backend architecture, and a commitment to continuous learning and improvement.
-            </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
-   <section id="experience">
-  <p class="section__text__p1">Explore My</p>
-  <h1 class="title">Experience</h1>
-  <div class="experience-details-container">
-    <div class="about-containers">
-      <!-- Backend Development Section -->
-      <div class="details-container">
-        <h2 class="experience-sub-title">Backend Development</h2>
-        <div class="article-container">
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Core Java</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Advanced Java (JSP/Servlet)</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Spring Framework</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Spring Boot</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Spring MVC</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Spring Security</h3>
-              <p>Intermediate</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Hibernate</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>JDBC</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>RESTful APIs</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>MySQL</h3>
-              <p>Experienced</p>
-            </div>
-          </article>
-           <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>MongoDB</h3>
-              <p>Basic</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Git & GitHub</h3>
-              <p>Intermediate</p>
-            </div>
-          </article>
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>Maven</h3>
-              <p>Intermediate</p>
-            </div>
-          </article>
-
-          <article>
-            <img src="./assets/checkmark.png" alt="Experience icon" class="icon" />
-            <div>
-              <h3>HTML</h3>
-              <p>Experience</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-  <img src="./assets/arrow.png" alt="Arrow icon" class="icon arrow" onclick="location.href='./#projects'" />
-</section>
-
-<!-- CERTIFICATIONS SECTION -->
-<section id="certifications">
-  <p class="section__text__p1">Achievements</p>
-  <h1 class="title">Certifications</h1>
-  <div class="experience-details-container">
-    <div class="about-containers">
-
-      <!-- Certificate 1 -->
-
-
-
-      <div class="details-container color-container">
-        <div class="article-container">
-          <img
-            src="./assets/Final Certificate.jpg"
-            alt="Java Certification"
-            class="certification-img"
-          />
-        </div>
-
-      </div>
-
-      <div class="details-container color-container">
-     <div class="article-container">
-       <img
-         src="./assets/certi.png"
-         alt="Java Certification"
-         class="certification-img"
-       />
-     </div>
-
-
-      </div>
-    </div>
-  </div>
-  <img
-    src="./assets/arrow.png"
-    alt="Arrow icon"
-    class="icon arrow"
-    onclick="location.href='./#contact'"
-  />
-</section>
-
-
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/blogimage.jpg"
-                alt="blogimage"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">BLOG APP</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/BLOG-APP'"
-              >
-                Github
-              </button>
-               <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/BLOG-APP'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Ecommerce.jpg"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Ecommerce</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/E-commerce'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/E-commerce'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/notetaker.jpg"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Note Taker</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/Note_taker'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/Note_taker'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-
-
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/hospital.jpg"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Hospital Mangement</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/Hospital_Management_System'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Kiran-thakare/Hospital_Management_System'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-   <section id="contact">
-  <p class="section__text__p1">Get in Touch</p>
-  <h1 class="title">Contact Me</h1>
-  <div class="contact-info-upper-container">
-    <div class="contact-info-container">
-      <img
-        src="./assets/email.png"
-        alt="Email icon"
-        class="icon contact-icon email-icon"
-      />
-      <p><a href="mailto:kiranthakare227@gmail.com">kiranthakare227@gmail.com</a></p>
-    </div>
-    <div class="contact-info-container">
-      <img
-        src="./assets/phone.png"
-        alt="Phone icon"
-        class="icon contact-icon"
-      />
-      <p><a href="tel:+919561429714">+91 95614 29714</a></p>
-    </div>
-    <div class="contact-info-container">
-      <img
-        src="./assets/linkedin.png"
-        alt="LinkedIn icon"
-        class="icon contact-icon"
-      />
-      <p><a href="https://www.linkedin.com/in/kiran-thakare-963677270/">LinkedIn</a></p>
-    </div>
-  </div>
-</section>
-
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </nav>
-      <p>Copyright &#169; 2025 Kiran Thakare. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
