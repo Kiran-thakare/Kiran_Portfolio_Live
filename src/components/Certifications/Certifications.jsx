@@ -70,9 +70,12 @@ export default function Certifications() {
                 borderRadius: 'var(--radius-md)',
                 overflow: 'hidden',
                 background: '#0f172a',
-                padding: '1rem',
+                padding: '0.5rem',
                 border: '1px solid var(--border-medium)',
-                marginBottom: '1.25rem'
+                marginBottom: '0.85rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
               }}
             >
               <img
@@ -80,22 +83,22 @@ export default function Certifications() {
                 alt={activeCert.title}
                 style={{
                   maxWidth: '100%',
-                  maxHeight: '65vh',
+                  maxHeight: 'min(42vh, 320px)',
                   objectFit: 'contain',
                   borderRadius: 'var(--radius-sm)'
                 }}
               />
             </div>
 
-            <h4 style={{ fontSize: '1.2rem', marginBottom: '0.4rem' }}>{activeCert.title}</h4>
-            <p style={{ color: 'var(--accent-primary)', fontWeight: 600, marginBottom: '0.75rem' }}>
+            <h4 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.25rem', color: 'var(--text-primary)' }}>{activeCert.title}</h4>
+            <p style={{ color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.88rem', marginBottom: '0.45rem' }}>
               {activeCert.issuer}
             </p>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '650px', margin: '0 auto 1rem' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.5, maxWidth: '580px', margin: '0 auto 0.75rem' }}>
               {activeCert.description}
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'center' }}>
               {activeCert.skills.map((skill, i) => (
                 <span key={i} className="badge">
                   <CheckCircle2 size={12} color="#10b981" />

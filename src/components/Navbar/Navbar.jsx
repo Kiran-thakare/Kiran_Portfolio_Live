@@ -3,6 +3,7 @@ import { Menu, X, Briefcase, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from '../common/ThemeToggle';
 import { siteConfig } from '../../config/siteConfig';
+import { downloadResumeFile } from '../../utils/downloadResume';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { LinkedinIcon, GithubIcon } from '../common/SocialIcons';
 import profileImg from '/assets/kiran_Profile.JPG';
@@ -21,6 +22,7 @@ const navItems = [
 // Profile click popup card
 function ProfileModal({ isOpen, onClose }) {
   const modalRef = useRef(null);
+  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -45,6 +47,19 @@ function ProfileModal({ isOpen, onClose }) {
     };
   }, [isOpen, onClose]);
 
+  const handleDownload = async (e) => {
+    e?.preventDefault?.();
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadResumeFile();
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setTimeout(() => setDownloading(false), 1500);
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -53,72 +68,83 @@ function ProfileModal({ isOpen, onClose }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       onClick={onClose}
       data-lenis-prevent="true"
     >
       <motion.div
+        className="profile-popup-card"
         ref={modalRef}
         tabIndex={-1}
-        data-lenis-prevent="true"
-        className="profile-popup-card"
-        initial={{ opacity: 0, scale: 0.95, y: 8 }}
+        initial={{ opacity: 0, scale: 0.92, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 8 }}
-        transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+        exit={{ opacity: 0, scale: 0.92, y: 10 }}
+        transition={{ type: 'spring', damping: 28, stiffness: 350 }}
         onClick={(e) => e.stopPropagation()}
-        style={{ outline: 'none' }}
+        data-lenis-prevent="true"
       >
+        {/* Top Header Bar with Traffic Dots */}
         <div className="popup-header-bar">
           <div className="popup-traffic-dots">
             <span />
             <span />
             <span />
           </div>
-          <span className="popup-tag">{'{ DEVELOPER PROFILE }'}</span>
-          <button className="popup-close-btn" onClick={onClose} aria-label="Close Profile">
+          <span className="popup-tag">@kiran_thakare</span>
+          <button
+            onClick={onClose}
+            className="popup-close-btn"
+            aria-label="Close Profile"
+          >
             <X size={18} />
           </button>
         </div>
 
         <div className="popup-content" data-lenis-prevent="true">
+          {/* Top Profile Card */}
           <div className="popup-profile-top">
             <div className="popup-avatar-ring">
-              <img src={profileImg} alt={siteConfig.name} className="popup-avatar-img" />
-              <span className="popup-status-dot" title="Available for opportunities" />
+              <img
+                src={profileImg}
+                alt={siteConfig.name}
+                className="popup-avatar-img"
+              />
+              <span className="status-indicator-dot online" />
             </div>
-            <div>
+
+            <div className="popup-profile-identity">
               <h3 className="popup-name">{siteConfig.name}</h3>
               <p className="popup-role">{siteConfig.role}</p>
               <div className="popup-company-badge">
-                <Briefcase size={13} color="var(--accent-primary)" />
-                <span>{siteConfig.company}</span>
+                <Briefcase size={12} />
+                <span>NJ Group (Finlogic Tech)</span>
               </div>
             </div>
           </div>
 
-          <div className="popup-section">
-            <h4 className="popup-label">Technology Focus</h4>
-            <div className="popup-tech-chips">
-              {['Java', 'Spring MVC', 'React', 'REST APIs', 'MySQL', 'JavaScript', 'Hibernate', 'AJAX'].map((tech) => (
-                <span key={tech} className="badge">
-                  {tech}
-                </span>
-              ))}
+          {/* Quick Stats Grid */}
+          <div className="popup-quick-stats">
+            <div className="popup-stat-box">
+              <span className="stat-number">SURAT</span>
+              <span className="stat-label">Location</span>
+            </div>
+            <div className="popup-stat-box">
+              <span className="stat-number">M.Sc. IT</span>
+              <span className="stat-label">Education</span>
+            </div>
+            <div className="popup-stat-box">
+              <span className="stat-number">JAVA</span>
+              <span className="stat-label">Specialist</span>
             </div>
           </div>
 
-          <div className="popup-info-grid">
-            <div className="popup-info-item">
-              <span className="info-label">Joined Company</span>
-              <span className="info-val">30 September 2025</span>
-            </div>
-            <div className="popup-info-item">
-              <span className="info-label">Location Base</span>
-              <span className="info-val">{siteConfig.location.label}</span>
-            </div>
-          </div>
+          {/* Mini Bio */}
+          <p className="popup-bio">
+            Full Stack Java Developer architecting high-performance backend systems with Spring Boot and building responsive modern web applications with React.
+          </p>
 
-          <div className="popup-actions">
+          {/* Action Footer */}
+          <div className="popup-action-row">
             <a
               href={siteConfig.socials.github}
               target="_blank"
@@ -140,12 +166,11 @@ function ProfileModal({ isOpen, onClose }) {
             <a
               href={siteConfig.resume.primaryPdf}
               download={siteConfig.resume.fileName}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
+              onClick={handleDownload}
             >
               <FileText size={16} />
-              <span>Resume</span>
+              <span>{downloading ? 'Downloading...' : 'Resume'}</span>
             </a>
           </div>
         </div>

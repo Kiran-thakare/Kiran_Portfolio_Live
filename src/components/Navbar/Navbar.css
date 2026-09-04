@@ -267,7 +267,7 @@
   align-items: center;
   justify-content: center;
   z-index: 10000;
-  padding: 1.25rem;
+  padding: calc(76px + 1.25rem) 1.25rem 1.25rem 1.25rem;
   overscroll-behavior: contain;
 }
 
@@ -280,6 +280,7 @@
   box-shadow: var(--shadow-lg), 0 0 45px var(--accent-glow);
   width: 100%;
   max-width: 460px;
+  max-height: calc(100vh - 76px - 2.5rem);
   overflow: hidden;
   display: flex;
   flex-direction: column;

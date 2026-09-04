@@ -272,33 +272,33 @@
 /* PREMIUM PROJECT DETAIL MODAL (pm-)                           */
 /* ============================================================ */
 
-/* Overlay — above everything including navbar (z-index 900) */
+/* Overlay — positioned with safe clearance below the top header (navbar z-index 900) */
 .pm-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.72);
+  z-index: 850;
+  background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: calc(76px + 1.25rem) 1.25rem 1.25rem 1.25rem;
   overscroll-behavior: contain;
 }
 
-/* Dialog — compact, max-width 580px */
+/* Dialog — compact, elegant, perfectly fitted within remaining screen */
 .pm-dialog {
   width: 100%;
-  max-width: 580px;
-  max-height: 82vh;
+  max-width: 510px;
+  max-height: calc(100vh - 76px - 2.5rem);
   background: var(--bg-card);
   border: 1px solid var(--border-medium);
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.45),
+    0 20px 50px rgba(0, 0, 0, 0.5),
     0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 0 40px var(--accent-glow);
+    0 0 32px var(--accent-glow);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -310,7 +310,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.65rem 1rem;
+  padding: 0.55rem 0.9rem;
   background: var(--bg-tertiary);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
@@ -364,12 +364,12 @@
 
 /* ── Body ───────────────────────────────────── */
 .pm-body {
-  padding: 1.15rem;
+  padding: 0.9rem 1rem;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
   outline: none;
 }
 
@@ -382,18 +382,22 @@
 /* Image */
 .pm-img-wrap {
   width: 100%;
-  height: 180px;
-  border-radius: 10px;
+  height: 135px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pm-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 /* Title row with inline GitHub link */
@@ -409,12 +413,12 @@
 }
 
 .pm-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   margin-bottom: 0.1rem;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 .pm-subtitle {
@@ -463,18 +467,18 @@
 .pm-card {
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
+  border-radius: 9px;
+  padding: 0.75rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .pm-card-heading {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.76rem;
+  gap: 0.35rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -482,9 +486,9 @@
 }
 
 .pm-card-text {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .pm-pills {
@@ -595,6 +599,19 @@
 
   .card-thumb-wrapper { height: 160px; }
 
-  .pm-dialog { max-width: 100%; max-height: 88vh; }
-  .pm-img-wrap { height: 150px; }
+  .pm-overlay {
+    padding: calc(68px + 0.75rem) 0.75rem 1rem 0.75rem;
+  }
+  .pm-dialog {
+    max-width: 100%;
+    max-height: calc(100vh - 68px - 1.75rem);
+    border-radius: 12px;
+  }
+  .pm-img-wrap {
+    height: 120px;
+  }
+  .pm-body {
+    padding: 0.8rem;
+    gap: 0.65rem;
+  }
 }

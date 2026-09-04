@@ -4,6 +4,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motio
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { siteConfig } from '../../config/siteConfig';
+import { downloadResumeFile } from '../../utils/downloadResume';
 import { LinkedinIcon, GithubIcon, TwitterIcon, InstagramIcon } from '../common/SocialIcons';
 import profileImg from '/assets/kiran_Profile.JPG';
 import './Hero.css';
@@ -209,11 +210,19 @@ export default function Hero() {
     }
   };
 
-  const handleDownloadResume = () => {
+  const handleDownloadResume = async (e) => {
+    e?.preventDefault?.();
+    if (downloadingResume) return;
     setDownloadingResume(true);
-    setTimeout(() => {
-      setDownloadingResume(false);
-    }, 2000);
+    try {
+      await downloadResumeFile();
+    } catch (err) {
+      console.error('Download resume error:', err);
+    } finally {
+      setTimeout(() => {
+        setDownloadingResume(false);
+      }, 1500);
+    }
   };
 
   return (
@@ -258,13 +267,13 @@ export default function Hero() {
             <a
               href={siteConfig.resume.primaryPdf}
               download={siteConfig.resume.fileName}
-              target="_blank"
-              rel="noopener noreferrer"
               className="btn btn-primary"
               onClick={handleDownloadResume}
+              aria-label="Download Resume"
+              id="hero-download-resume-btn"
             >
               <Download size={18} />
-              <span>{downloadingResume ? 'Preparing Resume...' : 'Download Resume'}</span>
+              <span>{downloadingResume ? 'Downloading Resume...' : 'Download Resume'}</span>
             </a>
 
             <a

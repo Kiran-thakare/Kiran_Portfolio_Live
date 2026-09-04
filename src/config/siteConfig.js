@@ -1,3 +1,6 @@
+const baseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
 export const siteConfig = {
   name: "Kiran Popat Thakare",
   shortName: "Kiran Thakare",
@@ -23,8 +26,9 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/kiran_07__/"
   },
   resume: {
-    primaryPdf: "/assets/Kiran Thakare Java Developer.pdf",
-    backupPdf: "/assets/Kiran-P-Thakare.pdf",
+    primaryPdf: `${cleanBase}assets/Kiran_Popat_Thakare_Resume.pdf`,
+    backupPdf: `${cleanBase}assets/Kiran-P-Thakare.pdf`,
+    legacyPdf: `${cleanBase}assets/Kiran%20Thakare%20Java%20Developer.pdf`,
     fileName: "Kiran_Popat_Thakare_Resume.pdf"
   },
   bio: {
